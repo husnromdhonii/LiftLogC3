@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct Lift_Log_C3_HusniApp: App {
@@ -13,5 +14,6 @@ struct Lift_Log_C3_HusniApp: App {
         WindowGroup {
             ContentView()
         }
+        .modelContainer(for: WorkoutLog.self)
     }
 }
