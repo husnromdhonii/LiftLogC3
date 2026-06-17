@@ -14,7 +14,7 @@ struct RoutineCardView: View {
     
     var body: some View {
         //widget
-        VStack(spacing: 16) {
+        VStack(spacing: 20) {
             VStack(spacing: 16) {
                 HStack {
                     //icon
