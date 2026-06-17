@@ -11,6 +11,7 @@ import SwiftUI
 struct RoutineCardView: View {
     @Binding var routine: Routine
     @State private var showingEditSheet = false
+    @State private var isExpanded = false
     
     var body: some View {
         //widget
@@ -67,16 +68,46 @@ struct RoutineCardView: View {
                     }
                     
                     if routine.exercises.count > 3 {
+                        // hidden exercises — muncul saat expanded
+                        if isExpanded {
+                            ForEach(routine.exercises.dropFirst(3)) { exercise in
+                                Divider()
+                                    .padding(.horizontal)
+                                HStack {
+                                    Text(exercise.name)
+                                        .foregroundStyle(.primary)
+                                    Spacer()
+                                    Text("\(exercise.sets) sets")
+                                        .foregroundStyle(.secondary)
+                                }
+                                .padding(.horizontal)
+                                .padding(.vertical, 14)
+                            }
+                        }
+                        
+                        // toggle button — selalu di paling bawah
                         Divider()
                             .padding(.horizontal)
                         
-                        HStack {
-                            Text("+\(routine.exercises.count - 3) more")
-                                .foregroundColor(.gray)
-                            Spacer()
+                        Button {
+                            withAnimation(.spring(duration: 0.3)) {
+                                isExpanded.toggle()
+                            }
+                        } label: {
+                            HStack {
+                                Text(isExpanded ? "Minimize" : "+\(routine.exercises.count - 3) more")
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                                Spacer()
+                                Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
+                                    .font(.caption)
+                                    .fontWeight(.semibold)
+                                    .foregroundStyle(.secondary)
+                            }
+                            .padding(.horizontal)
+                            .padding(.vertical, 12)
                         }
-                        .padding(.horizontal)
-                        .padding(.vertical, 12)
+                        .buttonStyle(.plain)
                     }
                 }
                 .background(Color(.systemGray6))
