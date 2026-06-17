@@ -13,7 +13,10 @@ struct Lift_Log_C3_HusniApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .preferredColorScheme(.dark)
+                .tint(.yellow)
         }
+        
         .modelContainer(for: WorkoutLog.self)
     }
 }

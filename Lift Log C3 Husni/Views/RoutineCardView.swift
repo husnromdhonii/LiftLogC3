@@ -13,6 +13,7 @@ struct RoutineCardView: View {
     @State private var showingEditSheet = false
     @State private var isExpanded = false
     
+    
     var body: some View {
         //widget
         VStack(spacing: 20) {
@@ -106,6 +107,7 @@ struct RoutineCardView: View {
                             }
                             .padding(.horizontal)
                             .padding(.vertical, 12)
+                            .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
                     }
